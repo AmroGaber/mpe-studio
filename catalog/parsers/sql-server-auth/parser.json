@@ -1,0 +1,40 @@
+{
+  "id": "sql-server-auth",
+  "name": "SQL Server Authentication",
+  "author": "mpe-studio",
+  "version": "1.0.0",
+  "vendor": "Microsoft",
+  "log_source_type": "Microsoft SQL Server",
+  "log_source_types": ["Microsoft SQL Server"],
+  "common_event": "Authentication Activity",
+  "status": "Development",
+  "description": "Sample base rule for Microsoft SQL Server authentication messages.",
+  "assembly_regex": "",
+  "base_regex": "COMP=(?<dname>[^\\s]+)\\s+SORC=MSSQLSERVER\\s+CATG=.+?\\s+EVID=17055\\s+MESG=(?<tag1>18453|18454|18455|18456).+?user\\s+''(?<login>[^']+)''",
+  "scratch_pad": "",
+  "is_custom": true,
+  "is_base_rule": true,
+  "source_rule_id": null,
+  "sub_rules": [
+    {
+      "id": null,
+      "name": "MS-AppLog Msg 18453: Successful Authentication",
+      "common_event": "Authentication Success",
+      "is_custom": true,
+      "sort_order": 10,
+      "maps": { "tag1": "18453" }
+    },
+    {
+      "id": null,
+      "name": "MS-AppLog Msg 18456: Failed Authentication",
+      "common_event": "Authentication Failure",
+      "is_custom": true,
+      "sort_order": 20,
+      "maps": { "tag1": "18456" }
+    }
+  ],
+  "sample_logs": [
+    "6/18/2007 2:36 PM TYPE=Information USER=NT AUTHORITY\\SYSTEM COMP=DBSERVER SORC=MSSQLSERVER CATG=Logon EVID=17055 MESG=18453 : Login succeeded for  user ''NT AUTHORITY\\SYSTEM''. Connection: Trusted."
+  ],
+  "guide": ""
+}

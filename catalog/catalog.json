@@ -1,0 +1,14 @@
+{
+  "name": "LogRhythm community parsers",
+  "parsers": [
+    {
+      "id": "sql-server-auth",
+      "title": "SQL Server Authentication",
+      "vendor": "Microsoft",
+      "log_source_type": "Microsoft SQL Server",
+      "author": "mpe-studio",
+      "version": "1.0.0",
+      "path": "parsers/sql-server-auth"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+/target
+/dist
+**/*.rs.bk
+.idea/
+.vscode/
+*.pdb
+mpe-studio-settings.json
+*.user
+.env
+.env.*
