@@ -1,6 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod app;
+mod v2;
 
 use eframe::egui;
 
@@ -15,6 +15,6 @@ fn main() -> eframe::Result<()> {
     eframe::run_native(
         "MPE Studio",
         options,
-        Box::new(|cc| Ok(Box::new(app::MpeApp::new(cc)))),
+        Box::new(|cc| Ok(Box::new(v2::Studio::new(cc)))),
     )
 }

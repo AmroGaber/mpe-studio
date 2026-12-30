@@ -1982,6 +1982,7 @@ dependencies = [
  "eframe",
  "egui",
  "fancy-regex",
+ "flate2",
  "futures",
  "regex",
  "rfd",
