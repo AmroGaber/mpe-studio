@@ -21,6 +21,7 @@ tiberius = { version = "0.12", default-features = false, features = ["tds73", "c
 tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "time"] }
 tokio-util = { version = "0.7", features = ["compat"] }
 ureq = { version = "2", features = ["json", "tls"] }
+flate2 = "1"
 
 [profile.release]
 lto = true

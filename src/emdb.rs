@@ -289,6 +289,33 @@ impl EmdbClient {
         }
     }
 
+    pub(crate) async fn v2_query(&mut self, sql: &str) -> Result<Vec<Vec<Option<String>>>> {
+        use tiberius::ColumnData;
+        let mut stream = self.client.simple_query(sql).await?;
+        let mut out = Vec::new();
+        while let Some(item) = stream.try_next().await? {
+            if let QueryItem::Row(row) = item {
+                let mut values = Vec::new();
+                for (_, data) in row.cells() {
+                    values.push(match data {
+                        ColumnData::U8(v) => v.map(|x| x.to_string()),
+                        ColumnData::I16(v) => v.map(|x| x.to_string()),
+                        ColumnData::I32(v) => v.map(|x| x.to_string()),
+                        ColumnData::I64(v) => v.map(|x| x.to_string()),
+                        ColumnData::Bit(v) => v.map(|x| if x { "1".into() } else { "0".into() }),
+                        ColumnData::String(v) => v.as_ref().map(|x| x.to_string()),
+                        ColumnData::Binary(v) => {
+                            v.as_ref().map(|x| x.iter().map(|b| format!("{b:02X}")).collect())
+                        }
+                        _ => None,
+                    });
+                }
+                out.push(values);
+            }
+        }
+        Ok(out)
+    }
+
     async fn table_exists(&mut self, table: &str) -> Result<bool> {
         let sql = format!(
             "SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = '{}'",
